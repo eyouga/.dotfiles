@@ -22,7 +22,14 @@
       description = "Move the old root subvolume aside and start from an empty one";
       wantedBy = [ "initrd.target" ];
       requires = [ "systemd-cryptsetup@crypted.service" ];
-      after = [ "systemd-cryptsetup@crypted.service" ];
+      # After the resume attempt too: a hibernated system still holds this
+      # btrfs mounted in its saved memory, so rewriting it first and resuming
+      # after would corrupt it. A successful resume never comes back here; on
+      # a boot with no hibernation image, the resume unit isn't even queued.
+      after = [
+        "systemd-cryptsetup@crypted.service"
+        "systemd-hibernate-resume.service"
+      ];
       before = [ "sysroot.mount" ];
       unitConfig.DefaultDependencies = "no";
       serviceConfig.Type = "oneshot";
