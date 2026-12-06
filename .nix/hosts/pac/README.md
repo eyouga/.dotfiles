@@ -28,7 +28,8 @@ and the LUKS passphrase typed at every boot is the only key.
 ## Install
 
 From the eyouga live ISO, logged in as eyouga (passwordless sudo), on mains power.
-TEMPORARY: until it has been run once: this procedure is not yet rehearsed.
+Run as written on 2026-12-07: about 35 minutes for `nixos-install`, most of it
+downloading.
 
 1. Erase the whole NVMe, the blocks a previous, unencrypted system left behind
    included (block-erase sanitize; nothing on it survives):
@@ -61,13 +62,29 @@ TEMPORARY: until it has been run once: this procedure is not yet rehearsed.
    sudo nixos-install --flake /mnt/home/eyouga/.dotfiles/.nix#pac --no-root-passwd
    ```
 
-5. Reboot without the stick. Before the first Plasma login, from a console, link
-   the dotfiles. `--no-folding`, because with no `~/.config` yet stow would link
-   the whole folder into the repository:
+5. Reboot without the stick, then link the dotfiles. Before or after the first
+   Plasma login: none of the files Plasma writes then is in the repository
+   (checked 2026-12-07). `--no-folding`, or stow links whole folders such as
+   `~/.config/nvim` into the repository, and whatever an app writes there next
+   lands in git's working tree:
 
    ```sh
    cd ~/.dotfiles && stow --no-folding .
    ```
+
+## Changing the LUKS passphrase
+
+No reinstall needed: add the new passphrase in a free keyslot, check it, then
+remove the old one's slot (`sudo cryptsetup luksDump "$P"` lists them). Run on
+2026-12-07 from the live ISO, slot 0 to slot 1, after a rehearsal on a throwaway
+image; not yet run from pac itself, where the volume is open while it changes.
+
+```sh
+P=/dev/disk/by-partlabel/disk-nvme-luks
+sudo cryptsetup luksAddKey --new-key-slot 1 "$P"   # the old passphrase, then the new one twice
+sudo cryptsetup open --test-passphrase --key-slot 1 "$P" && echo new passphrase works
+sudo cryptsetup luksKillSlot "$P" 0                # asks for a remaining passphrase
+```
 
 ## Updates
 
