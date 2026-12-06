@@ -1,5 +1,5 @@
 {
-  description = "eyouga's machines: def-jam and biggie (NixOS), eminem (nix-darwin), install ISOs";
+  description = "eyouga's machines: def-jam, biggie and pac (NixOS), eminem (nix-darwin), install ISOs";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
@@ -12,6 +12,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
       # Only its home-manager module needs this, and nothing here uses it.
       inputs.home-manager.follows = "";
+    };
+    # Per-model fixes for pac (the Framework). Its own nixpkgs only feeds its
+    # packages and checks, never the modules imported here.
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -72,6 +78,10 @@
         def-jam = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [ ./hosts/def-jam/configuration.nix ];
+        };
+        pac = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [ ./hosts/pac/configuration.nix ];
         };
         iso-minimal = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
