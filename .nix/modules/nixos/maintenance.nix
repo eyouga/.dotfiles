@@ -8,11 +8,7 @@ _: {
     dates = "02:00";
     randomizedDelaySec = "45min";
   };
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
-  };
+  # Garbage collection: programs.nh.clean in ../configuration.nix, for every host.
   nix.optimise = {
     automatic = true;
     dates = [ "03:45" ];

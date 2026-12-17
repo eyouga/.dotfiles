@@ -17,6 +17,14 @@
       # platform. The trailing slash is load-bearing too: the module asserts
       # the path must not end in ".nix", and this directory is named .nix.
       flake = "${if pkgs.stdenv.hostPlatform.isDarwin then "/Users" else "/home"}/eyouga/.dotfiles/.nix/";
+      # The retention every host keeps, weekly and as root: generations of every
+      # profile and result links a month back, never fewer than 3 generations,
+      # so a host left off for weeks still has some to roll back to; then the
+      # store paths nothing points to any more.
+      clean = {
+        enable = true;
+        extraArgs = "--keep-since 30d --keep 3";
+      };
     };
     nix-index.enable = true;
     zsh.enable = true;

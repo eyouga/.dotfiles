@@ -55,6 +55,8 @@
     To set up a wireless connection, run `nmtui`.
   '';
   nix.settings.trusted-users = [ "eyouga" ];
+  # A live system has no old generations to clean.
+  programs.nh.clean.enable = lib.mkForce false;
 
   # Never sleep. A live system often sits untouched while it works over SSH
   # (a copy, a resilver, SMART tests), and Plasma suspends after 15 idle
