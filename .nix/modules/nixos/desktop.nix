@@ -9,6 +9,7 @@
     anki
     beeper
     deezer-desktop
+    deskflow # On the Mac it's a cask: brew.nix
     dnsmasq # For virtualisation
     hunspell
     hunspellDicts.en_US

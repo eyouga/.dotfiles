@@ -27,6 +27,7 @@ let
     "homebrew/core" = inputs.homebrew-core;
     "homebrew/cask" = inputs.homebrew-cask;
     "magnuspladsen/tap" = inputs.magnuspladsen-tap;
+    "deskflow/tap" = inputs.deskflow-tap;
   };
 
   # Homebrew trusts these out of the box and rejects `brew trust` on them.
@@ -111,10 +112,23 @@ in
     casks = [
       "activitywatch"
       "amethyst"
+      # Updates itself, with no setting to stop it: a cask lets it, the Nix
+      # store doesn't.
+      "beeper"
+      # On Homebrew like keepassxc below: its AutoFill credential provider, and
+      # the app group it shares with its extensions, are entitlements Apple
+      # grants only to Bitwarden's own team (LTZ2PFU5D6). It is also the SSH
+      # agent: ~/.ssh/config points ssh at its socket.
+      "bitwarden"
       "claude"
       "deezer"
+      # Deskflow's own tap: its releases are signed and notarized, so the
+      # Accessibility grant survives updates. nixpkgs' macOS build is neither,
+      # and needed an overlay to run at all.
+      "deskflow/tap/deskflow"
       "eclipse-ide"
       "ente-auth"
+      "equinox"
       "gimp"
       "hermes-desktop"
       "highball"

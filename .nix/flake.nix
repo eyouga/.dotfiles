@@ -53,6 +53,10 @@
       url = "github:magnuspladsen/homebrew-tap";
       flake = false;
     };
+    deskflow-tap = {
+      url = "github:deskflow/homebrew-tap";
+      flake = false;
+    };
   };
 
   outputs =

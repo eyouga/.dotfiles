@@ -38,6 +38,22 @@
         "type": "github"
       }
     },
+    "deskflow-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797253500,
+        "narHash": "sha256-Vx0CwQLQ0IvEzZbd9eBmgcE2hedg5ELL6ziYEdreyMI=",
+        "owner": "deskflow",
+        "repo": "homebrew-tap",
+        "rev": "ee9162b158ad81e8d073f01380c36d0f39d977eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "deskflow",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -332,6 +348,7 @@
     "root": {
       "inputs": {
         "darwin": "darwin",
+        "deskflow-tap": "deskflow-tap",
         "disko": "disko",
         "fjordlauncher": "fjordlauncher",
         "homebrew-cask": "homebrew-cask",
