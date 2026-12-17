@@ -19,6 +19,13 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Secure Boot on pac. Its default branch, like every input here: flake.lock
+    # pins it and Renovate moves it weekly. Its docs suggest a release tag, which
+    # nothing here would ever bump.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

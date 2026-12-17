@@ -9,6 +9,7 @@
     inputs.disko.nixosModules.disko
     inputs.nixos-hardware.nixosModules.framework-11th-gen-intel
     ./disko-config.nix
+    ./secure-boot.nix
     ./sleep.nix
     ../../modules/nixos/audio.nix
     ../../modules/nixos/desktop.nix
