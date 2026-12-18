@@ -1,12 +1,12 @@
 # Sleep on pac: suspend when the lid closes, then hibernate into the swapfile
-# (disko-config.nix) if it stays shut. While a Plasma session runs, Plasma's
-# own power settings decide what the lid does; logind's below apply at the
-# login screen and on a console. Both reach the same sleep states, which
-# systemd's settings below shape.
+# (disko-config.nix) if it stays shut. logind's settings below act at the login
+# screen and on a console; while a Plasma session runs, Plasma holds the lid and
+# acts on its own settings, set below to match. Both reach the sleep states that
+# systemd's settings shape.
 #
-# Resume needs nothing here: when it hibernates, systemd writes where the image
-# is into an EFI variable (HibernateLocation), and stage 1 reads it back.
-# impermanence.nix waits for that resume before it wipes the root.
+# Resume: when it hibernates, systemd writes where the image is into an EFI
+# variable (HibernateLocation), and stage 1 reads it back. impermanence.nix
+# waits for that resume before it wipes the root.
 #
 # The firmware offers two suspend modes (cat /sys/power/mem_sleep): s2idle,
 # the kernel's default, and deep (S3), which powers down more of the machine.
@@ -21,9 +21,30 @@ _: {
     MemorySleepMode = "deep";
   };
 
+  # With the image's location from that EFI variable, stage 1 waits only 2
+  # minutes for the disk that holds it: a passphrase typed later, or retyped,
+  # boots fresh and the hibernated session is lost. That disk holds / too, so
+  # boot waits for it regardless.
+  boot.kernelParams = [ "resumeflags=x-systemd.device-timeout=infinity" ];
+
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend-then-hibernate";
     HandleLidSwitchExternalPower = "suspend-then-hibernate";
     HandleLidSwitchDocked = "ignore"; # an external screen in use
   };
+
+  # Plasma's sleep, for each of its power profiles: SleepMode 3 is suspend then
+  # hibernate (PowerDevil's SleepMode enum); its default, 1, suspends with no
+  # end. In /etc/xdg, a default that System Settings (~/.config/powerdevilrc)
+  # can still override.
+  environment.etc."xdg/powerdevilrc".text = ''
+    [AC][SuspendAndShutdown]
+    SleepMode=3
+
+    [Battery][SuspendAndShutdown]
+    SleepMode=3
+
+    [LowBattery][SuspendAndShutdown]
+    SleepMode=3
+  '';
 }
