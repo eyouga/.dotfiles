@@ -10,8 +10,9 @@
 #
 # The firmware offers two suspend modes (cat /sys/power/mem_sleep): s2idle,
 # the kernel's default, and deep (S3), which powers down more of the machine.
-# TEMPORARY: until both are measured on pac (battery lost over a night
-# suspended): deep is a first guess.
+# Deep, measured on 2026-12-18: about 2.3 % of the battery an hour (87 % to 62 %
+# over 10 h 45 min suspended). TEMPORARY: until s2idle is measured the same way:
+# deep stays.
 _: {
   systemd.sleep.settings.Sleep = {
     # Suspended, the LUKS key stays in RAM; hibernated, the machine is off and

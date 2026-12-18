@@ -21,9 +21,31 @@ wipe is listed in `../../modules/nixos/impermanence.nix` and in
 
 ## Boot
 
-UEFI, systemd-boot. `sleep.nix` sets what the lid and the sleep states do.
-TEMPORARY: until lanzaboote and a TPM + PIN unlock are set up: Secure Boot is off,
-and the LUKS passphrase typed at every boot is the only key.
+UEFI. lanzaboote (`secure-boot.nix`) installs systemd-boot signed with pac's own
+keys, and boots each generation through a signed stub that checks its kernel and
+initrd by hash; `sudo sbctl verify` lists what is signed. The keys were made on
+2026-12-18 with `sudo sbctl create-keys`, into `/var/lib/sbctl` (persisted).
+TEMPORARY: until the keys are enrolled in the firmware and a TPM + PIN unlock is
+set up: Secure Boot is off, and the LUKS passphrase typed at every boot is the
+only key.
+
+Checked on 2026-12-18:
+
+- The root is wiped at boot: a file left in `/var/tmp` was gone, one in `~` kept.
+- Booted through the stub: `bootctl status` shows `lanzastub` as Current Stub.
+- With no TPM enrolment, the passphrase is asked for as before.
+
+## Sleep
+
+`sleep.nix` sets what the lid and the sleep states do. Checked on 2026-12-18, in
+a Plasma session:
+
+- Closing the lid suspends (deep), as suspend-then-hibernate.
+- Hibernate, then resume after a wrong passphrase: the session came back, 7.5
+  minutes after it went down. How long the prompt itself waited isn't logged:
+  stage 1's journal is lost when the image loads.
+- Not yet seen: the switch from suspend to hibernate an hour after the lid
+  closes.
 
 ## Install
 
