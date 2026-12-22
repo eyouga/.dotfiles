@@ -18,9 +18,8 @@ in
   };
 
   # ~/.dotfiles, which stow links into the home at boot (configuration.nix),
-  # moves to the commit the upgrade just deployed. Nix's fetcher cache still
-  # holds which one that was; the long tarball-ttl keeps nix from asking GitHub
-  # again, where master may have moved since. Local changes there stop it.
+  # moves to the commit the upgrade just deployed, which the upgrade leaves in its
+  # runtime directory (maintenance.nix). Local changes there stop it.
   systemd.services.dotfiles-follow-deploy = {
     description = "Check out the deployed commit in ~/.dotfiles";
     unitConfig = {
@@ -28,9 +27,7 @@ in
       ConditionPathExists = "/home/eyouga/.dotfiles/.git";
     };
     path = [
-      config.nix.package
       pkgs.git
-      pkgs.jq
       pkgs.util-linux
     ];
     serviceConfig = {
@@ -38,8 +35,7 @@ in
       WorkingDirectory = "/home/eyouga/.dotfiles";
     };
     script = ''
-      rev=$(nix flake metadata --json --option tarball-ttl 4294967295 \
-        '${config.system.autoUpgrade.flake}' | jq -er .revision)
+      rev=$(cat /run/${config.systemd.services.nixos-upgrade.serviceConfig.RuntimeDirectory}/rev)
       as_eyouga() { runuser -u eyouga -- "$@"; }
       if [ -n "$(as_eyouga git status --porcelain)" ]; then
         echo "local changes: ~/.dotfiles left at $(as_eyouga git rev-parse --short HEAD)" >&2
