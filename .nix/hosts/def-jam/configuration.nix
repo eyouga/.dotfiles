@@ -67,11 +67,18 @@
     "--disable=servicelb"
     "--default-local-storage-path=/var/lib/k8s-volumes"
   ];
-  # Without this, k3s can start before ZFS mounts fast/k8s and write PVCs into
-  # the root subvolume, which the next boot wipes.
+  # k3s runs only while every dataset its pods use is mounted: the PVCs here, and
+  # the tank paths of home-ops' static PVs (apps/*/storage.yaml). Otherwise pods
+  # write into the root subvolume, which the next boot wipes: through the empty
+  # mount point systemd leaves after an unmount (a switch that restarts
+  # zfs-import does that), which a hostPath `type: Directory` accepts. A dataset
+  # that won't mount keeps the whole cluster down rather than half on wrong data.
   systemd.services.k3s.unitConfig.RequiresMountsFor = [
     "/var/lib/k8s-volumes"
     "/var/lib/k8s-volumes/databases"
+    "/srv/backup/dumps"
+    "/srv/data"
+    "/srv/nextcloud"
   ];
   # Pod-to-pod and pod-to-host traffic (DNS, the API server) over flannel.
   networking.firewall.trustedInterfaces = [
