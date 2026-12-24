@@ -147,11 +147,14 @@ in
       "rstudio"
       "steam"
       "steamcmd"
-      # On Homebrew because macOS's Local Network permission matches an app by
-      # its signing identifier. nixpkgs signs it ad hoc as `trilium`, so the
-      # grant never applies and it can't reach its sync server on the LAN
-      # (home-ops' apps/trilium). Upstream's release is signed and notarized as
-      # com.electron.trilium-notes.
+      # On Homebrew because macOS's Local Network permission goes by the main
+      # executable's UUID and signing identifier. nixpkgs signs it ad hoc as
+      # `trilium`, and with that build the grant never applied: it couldn't
+      # reach its sync server on the LAN (home-ops' apps/trilium). Upstream's
+      # release is signed and notarized as com.electron.trilium-notes. If sync
+      # fails with ERR_ADDRESS_UNREACHABLE after an update, turn Trilium off
+      # and on under Privacy & Security > Local Network: macOS then looks its
+      # executable up again.
       "trilium-notes"
       "vorssaint"
     ];
