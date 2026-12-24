@@ -140,9 +140,12 @@ in
       # signature (NixOS/nixpkgs#241103). Nix can't fix it: it would need
       # KeePassXC's key.
       "keepassxc"
+      # On Homebrew for its menu bar app: nix-darwin's module only runs the daemon
+      # and CLI. The cask brings its own of both, so services.netbird stays off here.
+      "netbird-app"
       "nextcloud"
       "magnuspladsen/tap/proton-ish"
-      # On Homebrew for the same reason: it ships a system extension.
+      # On Homebrew for keepassxc's reason: it ships a system extension.
       "protonvpn"
       "rstudio"
       "steam"

@@ -18,4 +18,9 @@
     scrcpy
     yt-dlp
   ];
+
+  # NetBird's server (home-ops' apps/netbird). `netbird up` reads it; without it a
+  # new machine enrols with NetBird's own cloud. The tray app doesn't read it. The
+  # client is in nixos/desktop.nix, and a cask on the Mac (darwin/brew.nix).
+  environment.variables.NB_MANAGEMENT_URL = "https://netbird.eyouga.fr";
 }

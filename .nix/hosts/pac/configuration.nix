@@ -64,6 +64,7 @@
     "/var/lib/power-profiles-daemon" # the chosen power profile
     "/var/lib/AccountsService" # the user's picture on the login screen
     "/var/lib/cups" # printers (desktop.nix)
+    "/var/lib/netbird" # its identity as a peer (desktop.nix)
     "/var/lib/flatpak" # system-wide Flatpaks (desktop.nix)
     "/etc/coolercontrol" # its settings (desktop.nix)
     "/var/lib/libvirt" # VMs, their disks and TPM state (virtualisation.nix)

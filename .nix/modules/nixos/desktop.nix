@@ -51,6 +51,9 @@
     '')
   ];
 
+  # The way to the house's network from away: the daemon, its CLI and tray app.
+  services.netbird.enable = true;
+
   services.printing.enable = true;
 
   services.flatpak.enable = true;
