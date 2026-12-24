@@ -11,7 +11,6 @@
     inputs.disko.nixosModules.disko
     ./backups.nix
     ./disko-config.nix
-    ./netbird.nix
     ./network.nix
     ./notify.nix
     ./secrets.nix
