@@ -70,7 +70,8 @@ My machines: the NixOS hosts and the Mac under `.nix/`, and config linked into
   with their conditions.
 - **Both machines run zsh.** `echo ===` fails, unquoted variables don't split, a glob
   with no match is an error, and `?` in an unquoted URL is a glob. Use `print -r --`,
-  quote, or `bash -c`.
+  quote, or `bash -c`. `log` is zsh's own builtin: macOS's is `/usr/bin/log`. `ls` is
+  `eza -la`: use `/bin/ls` to capture names.
 - **def-jam** is `ssh 192.168.1.80`: it has kubectl, but no jq, python3, flux or
   sops; `nix shell nixpkgs#<tool> -c ...` gets the rest. `eyouga` may
   `zfs snapshot` `fast/k8s` and `fast/k8s-db` without sudo.
