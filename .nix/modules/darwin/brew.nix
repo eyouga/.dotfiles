@@ -147,6 +147,12 @@ in
       "rstudio"
       "steam"
       "steamcmd"
+      # On Homebrew because macOS's Local Network permission matches an app by
+      # its signing identifier. nixpkgs signs it ad hoc as `trilium`, so the
+      # grant never applies and it can't reach its sync server on the LAN
+      # (home-ops' apps/trilium). Upstream's release is signed and notarized as
+      # com.electron.trilium-notes.
+      "trilium-notes"
       "vorssaint"
     ];
     masApps = {

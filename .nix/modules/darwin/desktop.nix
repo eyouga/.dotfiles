@@ -13,7 +13,6 @@
     intellij-idea
     libreoffice-bin
     protonmail-desktop
-    trilium-desktop
     # maccy
     # obsidian
   ];
