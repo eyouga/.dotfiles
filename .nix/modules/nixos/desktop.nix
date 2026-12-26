@@ -8,13 +8,15 @@
   environment.systemPackages = with pkgs; [
     anki
     beeper
+    # The password manager, and the SSH agent: ~/.ssh/config points ssh at its socket.
+    # By hand, once per machine: sign in, then turn on the SSH agent in its settings.
+    bitwarden-desktop
     deezer-desktop
     deskflow # On the Mac it's a cask: brew.nix
     dnsmasq # For virtualisation
     hunspell
     hunspellDicts.en_US
     hunspellDicts.fr-moderne
-    keepassxc
     libreoffice-qt
     mtkclient # MediaTek phones in BROM mode: partition backups, bootloader unlock
     nextcloud-client
@@ -27,7 +29,6 @@
   programs = {
     coolercontrol.enable = true;
     kdeconnect.enable = true;
-    ssh.startAgent = true;
     virt-manager.enable = true;
   };
 
